@@ -1,0 +1,22 @@
+{
+  "title": "Phase Retrieval and Pure-State Informational Completeness with 27 Vectors in 3-Qubit C^8 (Lean 4)",
+  "upload_type": "software",
+  "description": "Standalone pure-Mathlib Lean 4 (v4.36.0) formalization proving that 27 explicit Gaussian-integer conjugate-Vandermonde vectors in 3-qubit Hilbert space C^8 achieve complex phase retrieval and quantum pure-state informational completeness, establishing m_C(8) <= 27 = 4*8 - 5 < 28 = 4d - 4 via sharp ray root counting, 13-part kernel-checked exact-Z Groebner basis replay, and a 132x132 chunked skew-symmetric Lyapunov certificate.",
+  "creators": [
+    {
+      "name": "Niedzielski, Skyler"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "Lean 4",
+    "Mathlib",
+    "phase retrieval",
+    "3-qubit",
+    "pure-state tomography",
+    "4d-4 conjecture",
+    "Groebner basis",
+    "Lyapunov certificate",
+    "formal verification"
+  ]
+}

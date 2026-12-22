@@ -1,0 +1,137 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Phase Retrieval and Pure-State Informational Completeness with 27 Vectors in 3-Qubit C^8
+  description: 'Standalone pure-Mathlib Lean 4 (v4.36.0) formalization proving that 27 explicit
+    Gaussian-integer conjugate-Vandermonde vectors in 3-qubit Hilbert space C^8 achieve complex
+    phase retrieval and quantum pure-state informational completeness, establishing
+    m_C(8) <= 27 = 4*8 - 5 < 28 = 4d - 4 below the generic 4d - 4 bound of Conca, Edidin, Hering,
+    and Vinzant (2015). The construction uses 15 real integer nodes {-7..7} and 12 rotated-ray
+    nodes (1 + 5i) s for s in {-7, -6, -5, -4, -3, -2, -1, 1, 3, 4, 5, 6}. Sharp root counting
+    along the infinite-order ray (1 + 5i)/(1 - 5i) = (-12 + 5i)/13 forces deg(H) = 0 and q_01 != 0
+    with zero auxiliary branches, reducing the problem after GL_2(R) normalization to 9 real
+    polynomial equations in 9 variables of complex degree 132 = C_6 with no real solutions.
+    The system is refuted completely inside the Lean 4 kernel via 13 modular exact-Z Buchberger /
+    Groebner-basis replay chunks and a 132x132 chunked skew-symmetric Lyapunov certificate under
+    default heartbeat and recursion-depth limits, with zero native_decide and strictly standard
+    Lean axioms.'
+  authors:
+  - Skyler Niedzielski
+  license: Apache-2.0
+  responsible_maintainers:
+  - Skyler Niedzielski
+classification:
+  arxiv:
+  - math.FA
+  - quant-ph
+  - math.AG
+  msc2020:
+  - 42C15
+  - 81P15
+  - 13P10
+sources:
+- title: Explicit 27-vector Gaussian-integer Vandermonde phase-retrievable frame in 3-qubit C^8 (original proof formalized directly in Lean 4)
+  authors:
+  - Skyler Niedzielski
+  type: original-proof
+  location: https://github.com/ChironTheCentaur/rh-lab-phase-retrieval-27-c8
+  relationship: other
+  author_endorsement: n/a
+  note: Original formal proof establishing m_C(8) <= 27 = 4*8 - 5 < 28 = 4d - 4 in C^8 via 15
+    real nodes and 12 rotated-ray nodes (1 + 5i) s, sharp ray root counting, exact-Z kernel
+    Groebner-basis replay, and a 132x132 chunked skew-symmetric Lyapunov certificate.
+- title: An algebraic characterization of injectivity in phase retrieval
+  authors:
+  - Aldo Conca
+  - Dan Edidin
+  - Milena Hering
+  - Cynthia Vinzant
+  type: paper
+  location: Applied and Computational Harmonic Analysis 38 (2015), no. 2, 346-356; doi:10.1016/j.acha.2014.06.005
+  relationship: background
+  author_endorsement: n/a
+  note: Proves that 4d - 4 generic vectors suffice for complex phase retrieval in C^d (giving 28
+    for d = 8). This formalization proves an explicit 27-vector construction in C^8 achieving
+    m_C(8) <= 27 = 4d - 5 < 4d - 4.
+- title: A small frame and a certificate of its injectivity
+  authors:
+  - Cynthia Vinzant
+  type: paper
+  location: Proc. SampTA 2015, pp. 197-200; arXiv:1502.04656
+  relationship: background
+  author_endorsement: n/a
+  note: Constructs an explicit 11-vector (4d - 5) phase-retrievable frame in C^4 certified by
+    exact algebraic elimination, motivating explicit sub-(4d - 4) constructions in higher dimensions
+    such as 27 vectors in 3-qubit C^8.
+- title: 'Saving phase: Injectivity and stability for phase retrieval'
+  authors:
+  - Afonso S. Bandeira
+  - Jameson Cahill
+  - Dustin G. Mixon
+  - Aaron A. Nelson
+  type: paper
+  location: Applied and Computational Harmonic Analysis 37 (2014), no. 1, 106-125; doi:10.1016/j.acha.2013.10.002
+  relationship: background
+  author_endorsement: n/a
+  note: Formulates the 4d - 4 complex phase retrieval conjecture and foundational injectivity
+    framework in C^d.
+completeness:
+  scope: complete
+  note: All three compared theorem proofs in Palomar/Solution.lean and all 34 source modules in
+    PhaseRetrieval27C8/* compile with zero sorry, zero native_decide, default maxHeartbeats
+    (200000), default maxRecDepth (512), and strictly standard Lean axioms (propext,
+    Classical.choice, Quot.sound). Palomar/Challenge.lean is the statement file containing three
+    deliberate sorry placeholders checked against Palomar/Solution.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+automation:
+  methods:
+  - method: agent
+    models:
+    - Claude Opus
+    - Gemini
+    framework: Antigravity agentic Lean 4 workflow
+    tool_setup: Human-directed AI proof-engineering workflow using Lean 4.36.0 and Mathlib v4.36.0.
+    cost:
+      wall_time: not tracked
+      spend_usd: subscription-based
+      hardware: cloud Linux VM
+    prompting_notes: Constructed the 27-node Gaussian-integer Vandermonde frame in C^8, proved
+      sharp ray root counting forcing deg(H) = 0 and q_01 != 0, and generated and kernel-verified
+      the 13-part exact-Z Buchberger/Groebner replay and 132x132 chunked skew-symmetric Lyapunov
+      certificate via pure kernel rfl under default limits.
+  spend_usd: subscription-based
+  notes: Directed and maintained by Skyler Niedzielski using AI coding agents. Every certificate
+    and theorem proof is checked directly by the Lean 4 kernel using strictly standard axioms.
+fidelity:
+  divergences: None between Palomar.Challenge and Palomar.Solution. All three target theorems
+    state exact complex phase retrieval and pure-state informational completeness in C^8 using
+    Mathlib primitives only.
+review:
+  status: self-assessed
+  reviewers:
+  - Skyler Niedzielski
+  notes: Verified from scratch under Lean 4.36.0 / Mathlib v4.36.0 with zero sorry in all
+    proof-bearing modules, zero warnings, zero native_decide, and all audited declarations strictly
+    within {propext, Classical.choice, Quot.sound}.
+alignment:
+  namespace: PhaseRetrieval27C8Challenge
+  statements:
+  - source: Explicit 27-vector Gaussian-integer Vandermonde frame in 3-qubit C^8 is phase-retrievable (27 < 4*8 - 4 = 28)
+    lean: PhaseRetrieval27C8Challenge.phase_retrieval_27_vectors_C8
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval27C8.PhaseRetrieval27C8.phase_retrieval_27_vectors_C8.
+  - source: Existence of a 27-vector phase-retrievable frame in C^8 establishing m_C(8) <= 27 < 28 = 4d - 4
+    lean: PhaseRetrieval27C8Challenge.exists_phase_retrievable_frame_27_C8
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval27C8.PhaseRetrieval27C8.exists_phase_retrievable_frame_27_C8.
+  - source: 3-qubit quantum pure-state informational completeness with 27 rank-one projectors in C^8
+    lean: PhaseRetrieval27C8Challenge.pure_state_ic_27_C8
+    module: Palomar.Solution
+    status: proved
+    note: Delegates to PhaseRetrieval27C8.PhaseRetrieval27C8.pure_state_ic_27_C8.
+acknowledgements: Built on Lean 4 (v4.36.0) and Mathlib (v4.36.0).
+related_formalizations: []
